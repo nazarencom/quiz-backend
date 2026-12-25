@@ -1,0 +1,45 @@
+from django.urls import path
+
+from .upload_views import ImageUploadView
+from .views import (
+    GameExportExcelView,
+    GameFinishView,
+    GameKickView,
+    GameListCreateView,
+    GameResultsView,
+    GameRevealView,
+    GameStartView,
+    GameStateView,
+    JoinGameView,
+    PlayStateView,
+    QuestionBankDetailView,
+    QuestionBankListCreateView,
+    QuestionDetailView,
+    QuestionListCreateView,
+    QuizDetailView,
+    QuizListCreateView,
+    QuizQuestionsUpdateView,
+    SubmitAnswerView,
+)
+
+urlpatterns = [
+    path("banks/", QuestionBankListCreateView.as_view(), name="bank-list"),
+    path("banks/<int:pk>/", QuestionBankDetailView.as_view(), name="bank-detail"),
+    path("banks/<int:bank_id>/questions/", QuestionListCreateView.as_view(), name="question-list"),
+    path("questions/<int:pk>/", QuestionDetailView.as_view(), name="question-detail"),
+    path("quizzes/", QuizListCreateView.as_view(), name="quiz-list"),
+    path("quizzes/<int:pk>/", QuizDetailView.as_view(), name="quiz-detail"),
+    path("quizzes/<int:pk>/questions/", QuizQuestionsUpdateView.as_view(), name="quiz-questions-update"),
+    path("games/", GameListCreateView.as_view(), name="game-list"),
+    path("games/<int:pk>/", GameStateView.as_view(), name="game-state"),
+    path("play/join/", JoinGameView.as_view(), name="play-join"),
+    path("games/<int:pk>/start/", GameStartView.as_view(), name="game-start"),
+    path("games/<int:pk>/reveal/", GameRevealView.as_view(), name="game-reveal"),
+    path("games/<int:pk>/finish/", GameFinishView.as_view(), name="game-finish"),
+    path("games/<int:pk>/kick/", GameKickView.as_view(), name="game-kick"),
+    path("play/state/", PlayStateView.as_view(), name="play-state"),
+    path("play/answer/", SubmitAnswerView.as_view(), name="play-answer"),
+    path("games/<int:pk>/results/", GameResultsView.as_view(), name="game-results"),
+    path("games/<int:pk>/export/", GameExportExcelView.as_view(), name="game-export"),
+    path("upload/", ImageUploadView.as_view(), name="image-upload"),
+]
